@@ -1,0 +1,1782 @@
+{
+  "config": {
+    "dataset_source": "twitter/cache-trace (USENIX OSDI 2020, CC-BY 4.0)",
+    "pinned_commit": "24347f630eca15f157a5f0e5925170c7a58815a6",
+    "clusters": [
+      "cluster017",
+      "cluster024",
+      "cluster045",
+      "cluster052"
+    ],
+    "seed": 42,
+    "working_set_cache_fractions": [
+      0.01,
+      0.02,
+      0.05,
+      0.1,
+      0.2
+    ],
+    "algorithms": [
+      "FIFO",
+      "LRU",
+      "CLOCK",
+      "LFU",
+      "SIEVE",
+      "BELADY_MIN"
+    ]
+  },
+  "seed": 42,
+  "clusters": {
+    "cluster017": {
+      "trace_stats": {
+        "cluster": "cluster017",
+        "total_requests": 1000000,
+        "malformed_rows": 0,
+        "unique_keys": 102534,
+        "one_hit_wonder_ratio": 0.5346,
+        "footprint_mb": 47.82,
+        "time_span_sec": 1384,
+        "non_monotonic_timestamps": 9,
+        "zero_val_size_read_ratio": 0.0002,
+        "op_counts": {
+          "get": 995844,
+          "gets": 926,
+          "cas": 863,
+          "add": 960,
+          "set": 1407
+        },
+        "active_requests_excl_delete": 1000000,
+        "skipped_deletes": 0,
+        "backfilled_zero_val_reads": 1,
+        "canonical_footprint_bytes": 50145841,
+        "canonical_footprint_mb": 47.82
+      },
+      "object_mode": {
+        "0.01": {
+          "FIFO": {
+            "capacity_objects": 1025,
+            "object_misses": 656024,
+            "object_miss_ratio": 0.656024,
+            "byte_miss_ratio": 0.648511
+          },
+          "LRU": {
+            "capacity_objects": 1025,
+            "object_misses": 608959,
+            "object_miss_ratio": 0.608959,
+            "byte_miss_ratio": 0.60039
+          },
+          "CLOCK": {
+            "capacity_objects": 1025,
+            "object_misses": 594683,
+            "object_miss_ratio": 0.594683,
+            "byte_miss_ratio": 0.585539
+          },
+          "LFU": {
+            "capacity_objects": 1025,
+            "object_misses": 549512,
+            "object_miss_ratio": 0.549512,
+            "byte_miss_ratio": 0.536035
+          },
+          "SIEVE": {
+            "capacity_objects": 1025,
+            "object_misses": 493714,
+            "object_miss_ratio": 0.493714,
+            "byte_miss_ratio": 0.478882
+          },
+          "BELADY_MIN": {
+            "capacity_objects": 1025,
+            "object_misses": 389577,
+            "object_miss_ratio": 0.389577,
+            "byte_miss_ratio": 0.372146
+          }
+        },
+        "0.02": {
+          "FIFO": {
+            "capacity_objects": 2051,
+            "object_misses": 555297,
+            "object_miss_ratio": 0.555297,
+            "byte_miss_ratio": 0.544128
+          },
+          "LRU": {
+            "capacity_objects": 2051,
+            "object_misses": 502629,
+            "object_miss_ratio": 0.502629,
+            "byte_miss_ratio": 0.489372
+          },
+          "CLOCK": {
+            "capacity_objects": 2051,
+            "object_misses": 487991,
+            "object_miss_ratio": 0.487991,
+            "byte_miss_ratio": 0.473877
+          },
+          "LFU": {
+            "capacity_objects": 2051,
+            "object_misses": 455398,
+            "object_miss_ratio": 0.455398,
+            "byte_miss_ratio": 0.438226
+          },
+          "SIEVE": {
+            "capacity_objects": 2051,
+            "object_misses": 406111,
+            "object_miss_ratio": 0.406111,
+            "byte_miss_ratio": 0.387581
+          },
+          "BELADY_MIN": {
+            "capacity_objects": 2051,
+            "object_misses": 308293,
+            "object_miss_ratio": 0.308293,
+            "byte_miss_ratio": 0.289234
+          }
+        },
+        "0.05": {
+          "FIFO": {
+            "capacity_objects": 5127,
+            "object_misses": 416788,
+            "object_miss_ratio": 0.416788,
+            "byte_miss_ratio": 0.401196
+          },
+          "LRU": {
+            "capacity_objects": 5127,
+            "object_misses": 362149,
+            "object_miss_ratio": 0.362149,
+            "byte_miss_ratio": 0.344012
+          },
+          "CLOCK": {
+            "capacity_objects": 5127,
+            "object_misses": 350336,
+            "object_miss_ratio": 0.350336,
+            "byte_miss_ratio": 0.331694
+          },
+          "LFU": {
+            "capacity_objects": 5127,
+            "object_misses": 337318,
+            "object_miss_ratio": 0.337318,
+            "byte_miss_ratio": 0.31751
+          },
+          "SIEVE": {
+            "capacity_objects": 5127,
+            "object_misses": 300140,
+            "object_miss_ratio": 0.30014,
+            "byte_miss_ratio": 0.279022
+          },
+          "BELADY_MIN": {
+            "capacity_objects": 5127,
+            "object_misses": 213439,
+            "object_miss_ratio": 0.213439,
+            "byte_miss_ratio": 0.194416
+          }
+        },
+        "0.1": {
+          "FIFO": {
+            "capacity_objects": 10253,
+            "object_misses": 316390,
+            "object_miss_ratio": 0.31639,
+            "byte_miss_ratio": 0.298998
+          },
+          "LRU": {
+            "capacity_objects": 10253,
+            "object_misses": 266636,
+            "object_miss_ratio": 0.266636,
+            "byte_miss_ratio": 0.247208
+          },
+          "CLOCK": {
+            "capacity_objects": 10253,
+            "object_misses": 257482,
+            "object_miss_ratio": 0.257482,
+            "byte_miss_ratio": 0.237894
+          },
+          "LFU": {
+            "capacity_objects": 10253,
+            "object_misses": 251697,
+            "object_miss_ratio": 0.251697,
+            "byte_miss_ratio": 0.229417
+          },
+          "SIEVE": {
+            "capacity_objects": 10253,
+            "object_misses": 227706,
+            "object_miss_ratio": 0.227706,
+            "byte_miss_ratio": 0.206514
+          },
+          "BELADY_MIN": {
+            "capacity_objects": 10253,
+            "object_misses": 156291,
+            "object_miss_ratio": 0.156291,
+            "byte_miss_ratio": 0.139004
+          }
+        },
+        "0.2": {
+          "FIFO": {
+            "capacity_objects": 20507,
+            "object_misses": 227594,
+            "object_miss_ratio": 0.227594,
+            "byte_miss_ratio": 0.210176
+          },
+          "LRU": {
+            "capacity_objects": 20507,
+            "object_misses": 187046,
+            "object_miss_ratio": 0.187046,
+            "byte_miss_ratio": 0.168497
+          },
+          "CLOCK": {
+            "capacity_objects": 20507,
+            "object_misses": 180786,
+            "object_miss_ratio": 0.180786,
+            "byte_miss_ratio": 0.162201
+          },
+          "LFU": {
+            "capacity_objects": 20507,
+            "object_misses": 175894,
+            "object_miss_ratio": 0.175894,
+            "byte_miss_ratio": 0.156703
+          },
+          "SIEVE": {
+            "capacity_objects": 20507,
+            "object_misses": 167277,
+            "object_miss_ratio": 0.167277,
+            "byte_miss_ratio": 0.148503
+          },
+          "BELADY_MIN": {
+            "capacity_objects": 20507,
+            "object_misses": 117467,
+            "object_miss_ratio": 0.117467,
+            "byte_miss_ratio": 0.102762
+          }
+        }
+      },
+      "byte_mode": {
+        "0.01": {
+          "FIFO": {
+            "capacity_bytes": 501458,
+            "object_misses": 673738,
+            "object_miss_ratio": 0.673738,
+            "byte_misses": 374948779,
+            "byte_miss_ratio": 0.666827
+          },
+          "LRU": {
+            "capacity_bytes": 501458,
+            "object_misses": 628572,
+            "object_miss_ratio": 0.628572,
+            "byte_misses": 349126821,
+            "byte_miss_ratio": 0.620904
+          },
+          "CLOCK": {
+            "capacity_bytes": 501458,
+            "object_misses": 614534,
+            "object_miss_ratio": 0.614534,
+            "byte_misses": 340898250,
+            "byte_miss_ratio": 0.60627
+          },
+          "LFU": {
+            "capacity_bytes": 501458,
+            "object_misses": 562771,
+            "object_miss_ratio": 0.562771,
+            "byte_misses": 310728145,
+            "byte_miss_ratio": 0.552614
+          },
+          "SIEVE": {
+            "capacity_bytes": 501458,
+            "object_misses": 515250,
+            "object_miss_ratio": 0.51525,
+            "byte_misses": 281952986,
+            "byte_miss_ratio": 0.501439
+          },
+          "BELADY_MIN": {
+            "capacity_bytes": 501458,
+            "object_misses": 411307,
+            "object_miss_ratio": 0.411307,
+            "byte_misses": 221855087,
+            "byte_miss_ratio": 0.394558
+          }
+        },
+        "0.02": {
+          "FIFO": {
+            "capacity_bytes": 1002917,
+            "object_misses": 573365,
+            "object_miss_ratio": 0.573365,
+            "byte_misses": 316476738,
+            "byte_miss_ratio": 0.562838
+          },
+          "LRU": {
+            "capacity_bytes": 1002917,
+            "object_misses": 522997,
+            "object_miss_ratio": 0.522997,
+            "byte_misses": 287091367,
+            "byte_miss_ratio": 0.510577
+          },
+          "CLOCK": {
+            "capacity_bytes": 1002917,
+            "object_misses": 508669,
+            "object_miss_ratio": 0.508669,
+            "byte_misses": 278548834,
+            "byte_miss_ratio": 0.495385
+          },
+          "LFU": {
+            "capacity_bytes": 1002917,
+            "object_misses": 468948,
+            "object_miss_ratio": 0.468948,
+            "byte_misses": 255911602,
+            "byte_miss_ratio": 0.455126
+          },
+          "SIEVE": {
+            "capacity_bytes": 1002917,
+            "object_misses": 427296,
+            "object_miss_ratio": 0.427296,
+            "byte_misses": 230295098,
+            "byte_miss_ratio": 0.409568
+          },
+          "BELADY_MIN": {
+            "capacity_bytes": 1002917,
+            "object_misses": 327692,
+            "object_miss_ratio": 0.327692,
+            "byte_misses": 173714062,
+            "byte_miss_ratio": 0.308942
+          }
+        },
+        "0.05": {
+          "FIFO": {
+            "capacity_bytes": 2507292,
+            "object_misses": 432452,
+            "object_miss_ratio": 0.432452,
+            "byte_misses": 234651140,
+            "byte_miss_ratio": 0.417315
+          },
+          "LRU": {
+            "capacity_bytes": 2507292,
+            "object_misses": 378667,
+            "object_miss_ratio": 0.378667,
+            "byte_misses": 202952461,
+            "byte_miss_ratio": 0.360941
+          },
+          "CLOCK": {
+            "capacity_bytes": 2507292,
+            "object_misses": 366942,
+            "object_miss_ratio": 0.366942,
+            "byte_misses": 196032142,
+            "byte_miss_ratio": 0.348633
+          },
+          "LFU": {
+            "capacity_bytes": 2507292,
+            "object_misses": 353505,
+            "object_miss_ratio": 0.353505,
+            "byte_misses": 188375064,
+            "byte_miss_ratio": 0.335015
+          },
+          "SIEVE": {
+            "capacity_bytes": 2507292,
+            "object_misses": 316479,
+            "object_miss_ratio": 0.316479,
+            "byte_misses": 166139891,
+            "byte_miss_ratio": 0.295471
+          },
+          "BELADY_MIN": {
+            "capacity_bytes": 2507292,
+            "object_misses": 227968,
+            "object_miss_ratio": 0.227968,
+            "byte_misses": 117356935,
+            "byte_miss_ratio": 0.208713
+          }
+        },
+        "0.1": {
+          "FIFO": {
+            "capacity_bytes": 5014584,
+            "object_misses": 328214,
+            "object_miss_ratio": 0.328214,
+            "byte_misses": 174870726,
+            "byte_miss_ratio": 0.310999
+          },
+          "LRU": {
+            "capacity_bytes": 5014584,
+            "object_misses": 278644,
+            "object_miss_ratio": 0.278644,
+            "byte_misses": 145797468,
+            "byte_miss_ratio": 0.259293
+          },
+          "CLOCK": {
+            "capacity_bytes": 5014584,
+            "object_misses": 270126,
+            "object_miss_ratio": 0.270126,
+            "byte_misses": 140836829,
+            "byte_miss_ratio": 0.250471
+          },
+          "LFU": {
+            "capacity_bytes": 5014584,
+            "object_misses": 265122,
+            "object_miss_ratio": 0.265122,
+            "byte_misses": 136999242,
+            "byte_miss_ratio": 0.243646
+          },
+          "SIEVE": {
+            "capacity_bytes": 5014584,
+            "object_misses": 240082,
+            "object_miss_ratio": 0.240082,
+            "byte_misses": 122990438,
+            "byte_miss_ratio": 0.218732
+          },
+          "BELADY_MIN": {
+            "capacity_bytes": 5014584,
+            "object_misses": 165774,
+            "object_miss_ratio": 0.165774,
+            "byte_misses": 83263309,
+            "byte_miss_ratio": 0.14808
+          }
+        },
+        "0.2": {
+          "FIFO": {
+            "capacity_bytes": 10029168,
+            "object_misses": 234677,
+            "object_miss_ratio": 0.234677,
+            "byte_misses": 122117038,
+            "byte_miss_ratio": 0.217179
+          },
+          "LRU": {
+            "capacity_bytes": 10029168,
+            "object_misses": 194192,
+            "object_miss_ratio": 0.194192,
+            "byte_misses": 98660366,
+            "byte_miss_ratio": 0.175462
+          },
+          "CLOCK": {
+            "capacity_bytes": 10029168,
+            "object_misses": 188227,
+            "object_miss_ratio": 0.188227,
+            "byte_misses": 95255124,
+            "byte_miss_ratio": 0.169406
+          },
+          "LFU": {
+            "capacity_bytes": 10029168,
+            "object_misses": 186440,
+            "object_miss_ratio": 0.18644,
+            "byte_misses": 93750335,
+            "byte_miss_ratio": 0.16673
+          },
+          "SIEVE": {
+            "capacity_bytes": 10029168,
+            "object_misses": 174725,
+            "object_miss_ratio": 0.174725,
+            "byte_misses": 87413925,
+            "byte_miss_ratio": 0.155461
+          },
+          "BELADY_MIN": {
+            "capacity_bytes": 10029168,
+            "object_misses": 121486,
+            "object_miss_ratio": 0.121486,
+            "byte_misses": 59854256,
+            "byte_miss_ratio": 0.106448
+          }
+        }
+      }
+    },
+    "cluster024": {
+      "trace_stats": {
+        "cluster": "cluster024",
+        "total_requests": 1000000,
+        "malformed_rows": 0,
+        "unique_keys": 109235,
+        "one_hit_wonder_ratio": 0.4805,
+        "footprint_mb": 74.24,
+        "time_span_sec": 323,
+        "non_monotonic_timestamps": 95,
+        "zero_val_size_read_ratio": 0.0075,
+        "op_counts": {
+          "get": 992844,
+          "set": 7156
+        },
+        "active_requests_excl_delete": 1000000,
+        "skipped_deletes": 0,
+        "backfilled_zero_val_reads": 4477,
+        "canonical_footprint_bytes": 77842795,
+        "canonical_footprint_mb": 74.24
+      },
+      "object_mode": {
+        "0.01": {
+          "FIFO": {
+            "capacity_objects": 1092,
+            "object_misses": 523043,
+            "object_miss_ratio": 0.523043,
+            "byte_miss_ratio": 0.539461
+          },
+          "LRU": {
+            "capacity_objects": 1092,
+            "object_misses": 485025,
+            "object_miss_ratio": 0.485025,
+            "byte_miss_ratio": 0.502743
+          },
+          "CLOCK": {
+            "capacity_objects": 1092,
+            "object_misses": 477216,
+            "object_miss_ratio": 0.477216,
+            "byte_miss_ratio": 0.494668
+          },
+          "LFU": {
+            "capacity_objects": 1092,
+            "object_misses": 534772,
+            "object_miss_ratio": 0.534772,
+            "byte_miss_ratio": 0.552715
+          },
+          "SIEVE": {
+            "capacity_objects": 1092,
+            "object_misses": 435146,
+            "object_miss_ratio": 0.435146,
+            "byte_miss_ratio": 0.451466
+          },
+          "BELADY_MIN": {
+            "capacity_objects": 1092,
+            "object_misses": 323161,
+            "object_miss_ratio": 0.323161,
+            "byte_miss_ratio": 0.336733
+          }
+        },
+        "0.02": {
+          "FIFO": {
+            "capacity_objects": 2185,
+            "object_misses": 450989,
+            "object_miss_ratio": 0.450989,
+            "byte_miss_ratio": 0.466688
+          },
+          "LRU": {
+            "capacity_objects": 2185,
+            "object_misses": 410912,
+            "object_miss_ratio": 0.410912,
+            "byte_miss_ratio": 0.426389
+          },
+          "CLOCK": {
+            "capacity_objects": 2185,
+            "object_misses": 404784,
+            "object_miss_ratio": 0.404784,
+            "byte_miss_ratio": 0.420015
+          },
+          "LFU": {
+            "capacity_objects": 2185,
+            "object_misses": 454049,
+            "object_miss_ratio": 0.454049,
+            "byte_miss_ratio": 0.474067
+          },
+          "SIEVE": {
+            "capacity_objects": 2185,
+            "object_misses": 363280,
+            "object_miss_ratio": 0.36328,
+            "byte_miss_ratio": 0.378088
+          },
+          "BELADY_MIN": {
+            "capacity_objects": 2185,
+            "object_misses": 264307,
+            "object_miss_ratio": 0.264307,
+            "byte_miss_ratio": 0.276607
+          }
+        },
+        "0.05": {
+          "FIFO": {
+            "capacity_objects": 5462,
+            "object_misses": 354386,
+            "object_miss_ratio": 0.354386,
+            "byte_miss_ratio": 0.368439
+          },
+          "LRU": {
+            "capacity_objects": 5462,
+            "object_misses": 315206,
+            "object_miss_ratio": 0.315206,
+            "byte_miss_ratio": 0.328533
+          },
+          "CLOCK": {
+            "capacity_objects": 5462,
+            "object_misses": 310563,
+            "object_miss_ratio": 0.310563,
+            "byte_miss_ratio": 0.324062
+          },
+          "LFU": {
+            "capacity_objects": 5462,
+            "object_misses": 347715,
+            "object_miss_ratio": 0.347715,
+            "byte_miss_ratio": 0.364932
+          },
+          "SIEVE": {
+            "capacity_objects": 5462,
+            "object_misses": 275283,
+            "object_miss_ratio": 0.275283,
+            "byte_miss_ratio": 0.287925
+          },
+          "BELADY_MIN": {
+            "capacity_objects": 5462,
+            "object_misses": 192624,
+            "object_miss_ratio": 0.192624,
+            "byte_miss_ratio": 0.2034
+          }
+        },
+        "0.1": {
+          "FIFO": {
+            "capacity_objects": 10924,
+            "object_misses": 282574,
+            "object_miss_ratio": 0.282574,
+            "byte_miss_ratio": 0.295225
+          },
+          "LRU": {
+            "capacity_objects": 10924,
+            "object_misses": 244463,
+            "object_miss_ratio": 0.244463,
+            "byte_miss_ratio": 0.256404
+          },
+          "CLOCK": {
+            "capacity_objects": 10924,
+            "object_misses": 240237,
+            "object_miss_ratio": 0.240237,
+            "byte_miss_ratio": 0.252209
+          },
+          "LFU": {
+            "capacity_objects": 10924,
+            "object_misses": 267219,
+            "object_miss_ratio": 0.267219,
+            "byte_miss_ratio": 0.282135
+          },
+          "SIEVE": {
+            "capacity_objects": 10924,
+            "object_misses": 215439,
+            "object_miss_ratio": 0.215439,
+            "byte_miss_ratio": 0.227204
+          },
+          "BELADY_MIN": {
+            "capacity_objects": 10924,
+            "object_misses": 148190,
+            "object_miss_ratio": 0.14819,
+            "byte_miss_ratio": 0.157865
+          }
+        },
+        "0.2": {
+          "FIFO": {
+            "capacity_objects": 21847,
+            "object_misses": 212528,
+            "object_miss_ratio": 0.212528,
+            "byte_miss_ratio": 0.223615
+          },
+          "LRU": {
+            "capacity_objects": 21847,
+            "object_misses": 179824,
+            "object_miss_ratio": 0.179824,
+            "byte_miss_ratio": 0.190243
+          },
+          "CLOCK": {
+            "capacity_objects": 21847,
+            "object_misses": 176574,
+            "object_miss_ratio": 0.176574,
+            "byte_miss_ratio": 0.187029
+          },
+          "LFU": {
+            "capacity_objects": 21847,
+            "object_misses": 197122,
+            "object_miss_ratio": 0.197122,
+            "byte_miss_ratio": 0.209881
+          },
+          "SIEVE": {
+            "capacity_objects": 21847,
+            "object_misses": 165336,
+            "object_miss_ratio": 0.165336,
+            "byte_miss_ratio": 0.175864
+          },
+          "BELADY_MIN": {
+            "capacity_objects": 21847,
+            "object_misses": 118295,
+            "object_miss_ratio": 0.118295,
+            "byte_miss_ratio": 0.12713
+          }
+        }
+      },
+      "byte_mode": {
+        "0.01": {
+          "FIFO": {
+            "capacity_bytes": 778428,
+            "object_misses": 518737,
+            "object_miss_ratio": 0.518737,
+            "byte_misses": 353971931,
+            "byte_miss_ratio": 0.53519
+          },
+          "LRU": {
+            "capacity_bytes": 778428,
+            "object_misses": 480354,
+            "object_miss_ratio": 0.480354,
+            "byte_misses": 329338898,
+            "byte_miss_ratio": 0.497945
+          },
+          "CLOCK": {
+            "capacity_bytes": 778428,
+            "object_misses": 472644,
+            "object_miss_ratio": 0.472644,
+            "byte_misses": 324081927,
+            "byte_miss_ratio": 0.489997
+          },
+          "LFU": {
+            "capacity_bytes": 778428,
+            "object_misses": 498394,
+            "object_miss_ratio": 0.498394,
+            "byte_misses": 344076752,
+            "byte_miss_ratio": 0.520228
+          },
+          "SIEVE": {
+            "capacity_bytes": 778428,
+            "object_misses": 430390,
+            "object_miss_ratio": 0.43039,
+            "byte_misses": 295470876,
+            "byte_miss_ratio": 0.446739
+          },
+          "BELADY_MIN": {
+            "capacity_bytes": 778428,
+            "object_misses": 318585,
+            "object_miss_ratio": 0.318585,
+            "byte_misses": 219699163,
+            "byte_miss_ratio": 0.332175
+          }
+        },
+        "0.02": {
+          "FIFO": {
+            "capacity_bytes": 1556856,
+            "object_misses": 446754,
+            "object_miss_ratio": 0.446754,
+            "byte_misses": 305813222,
+            "byte_miss_ratio": 0.462376
+          },
+          "LRU": {
+            "capacity_bytes": 1556856,
+            "object_misses": 406655,
+            "object_miss_ratio": 0.406655,
+            "byte_misses": 279134744,
+            "byte_miss_ratio": 0.422039
+          },
+          "CLOCK": {
+            "capacity_bytes": 1556856,
+            "object_misses": 400619,
+            "object_miss_ratio": 0.400619,
+            "byte_misses": 274972467,
+            "byte_miss_ratio": 0.415746
+          },
+          "LFU": {
+            "capacity_bytes": 1556856,
+            "object_misses": 424322,
+            "object_miss_ratio": 0.424322,
+            "byte_misses": 295738322,
+            "byte_miss_ratio": 0.447143
+          },
+          "SIEVE": {
+            "capacity_bytes": 1556856,
+            "object_misses": 359115,
+            "object_miss_ratio": 0.359115,
+            "byte_misses": 247376003,
+            "byte_miss_ratio": 0.374021
+          },
+          "BELADY_MIN": {
+            "capacity_bytes": 1556856,
+            "object_misses": 259939,
+            "object_miss_ratio": 0.259939,
+            "byte_misses": 180047317,
+            "byte_miss_ratio": 0.272223
+          }
+        },
+        "0.05": {
+          "FIFO": {
+            "capacity_bytes": 3892140,
+            "object_misses": 350016,
+            "object_miss_ratio": 0.350016,
+            "byte_misses": 240715167,
+            "byte_miss_ratio": 0.36395
+          },
+          "LRU": {
+            "capacity_bytes": 3892140,
+            "object_misses": 311422,
+            "object_miss_ratio": 0.311422,
+            "byte_misses": 214738285,
+            "byte_miss_ratio": 0.324675
+          },
+          "CLOCK": {
+            "capacity_bytes": 3892140,
+            "object_misses": 306700,
+            "object_miss_ratio": 0.3067,
+            "byte_misses": 211727620,
+            "byte_miss_ratio": 0.320123
+          },
+          "LFU": {
+            "capacity_bytes": 3892140,
+            "object_misses": 326288,
+            "object_miss_ratio": 0.326288,
+            "byte_misses": 227713863,
+            "byte_miss_ratio": 0.344293
+          },
+          "SIEVE": {
+            "capacity_bytes": 3892140,
+            "object_misses": 271616,
+            "object_miss_ratio": 0.271616,
+            "byte_misses": 188034092,
+            "byte_miss_ratio": 0.284299
+          },
+          "BELADY_MIN": {
+            "capacity_bytes": 3892140,
+            "object_misses": 188882,
+            "object_miss_ratio": 0.188882,
+            "byte_misses": 131976950,
+            "byte_miss_ratio": 0.199543
+          }
+        },
+        "0.1": {
+          "FIFO": {
+            "capacity_bytes": 7784280,
+            "object_misses": 279652,
+            "object_miss_ratio": 0.279652,
+            "byte_misses": 193302084,
+            "byte_miss_ratio": 0.292264
+          },
+          "LRU": {
+            "capacity_bytes": 7784280,
+            "object_misses": 241117,
+            "object_miss_ratio": 0.241117,
+            "byte_misses": 167351966,
+            "byte_miss_ratio": 0.253029
+          },
+          "CLOCK": {
+            "capacity_bytes": 7784280,
+            "object_misses": 237215,
+            "object_miss_ratio": 0.237215,
+            "byte_misses": 164752941,
+            "byte_miss_ratio": 0.249099
+          },
+          "LFU": {
+            "capacity_bytes": 7784280,
+            "object_misses": 255828,
+            "object_miss_ratio": 0.255828,
+            "byte_misses": 179438117,
+            "byte_miss_ratio": 0.271302
+          },
+          "SIEVE": {
+            "capacity_bytes": 7784280,
+            "object_misses": 212496,
+            "object_miss_ratio": 0.212496,
+            "byte_misses": 148277368,
+            "byte_miss_ratio": 0.224189
+          },
+          "BELADY_MIN": {
+            "capacity_bytes": 7784280,
+            "object_misses": 145286,
+            "object_miss_ratio": 0.145286,
+            "byte_misses": 102461120,
+            "byte_miss_ratio": 0.154917
+          }
+        },
+        "0.2": {
+          "FIFO": {
+            "capacity_bytes": 15568559,
+            "object_misses": 210496,
+            "object_miss_ratio": 0.210496,
+            "byte_misses": 146503679,
+            "byte_miss_ratio": 0.221507
+          },
+          "LRU": {
+            "capacity_bytes": 15568559,
+            "object_misses": 177212,
+            "object_miss_ratio": 0.177212,
+            "byte_misses": 124074464,
+            "byte_miss_ratio": 0.187595
+          },
+          "CLOCK": {
+            "capacity_bytes": 15568559,
+            "object_misses": 174578,
+            "object_miss_ratio": 0.174578,
+            "byte_misses": 122329034,
+            "byte_miss_ratio": 0.184956
+          },
+          "LFU": {
+            "capacity_bytes": 15568559,
+            "object_misses": 190165,
+            "object_miss_ratio": 0.190165,
+            "byte_misses": 134381777,
+            "byte_miss_ratio": 0.203179
+          },
+          "SIEVE": {
+            "capacity_bytes": 15568559,
+            "object_misses": 163610,
+            "object_miss_ratio": 0.16361,
+            "byte_misses": 115087576,
+            "byte_miss_ratio": 0.174007
+          },
+          "BELADY_MIN": {
+            "capacity_bytes": 15568559,
+            "object_misses": 117213,
+            "object_miss_ratio": 0.117213,
+            "byte_misses": 83334356,
+            "byte_miss_ratio": 0.125998
+          }
+        }
+      }
+    },
+    "cluster045": {
+      "trace_stats": {
+        "cluster": "cluster045",
+        "total_requests": 1000000,
+        "malformed_rows": 0,
+        "unique_keys": 838523,
+        "one_hit_wonder_ratio": 0.9456,
+        "footprint_mb": 56.95,
+        "time_span_sec": 210031,
+        "non_monotonic_timestamps": 0,
+        "zero_val_size_read_ratio": 0.5646,
+        "op_counts": {
+          "get": 773859,
+          "add": 226141
+        },
+        "active_requests_excl_delete": 1000000,
+        "skipped_deletes": 0,
+        "backfilled_zero_val_reads": 3211,
+        "canonical_footprint_bytes": 59718268,
+        "canonical_footprint_mb": 56.95
+      },
+      "object_mode": {
+        "0.01": {
+          "FIFO": {
+            "capacity_objects": 8385,
+            "object_misses": 931671,
+            "object_miss_ratio": 0.931671,
+            "byte_miss_ratio": 0.900944
+          },
+          "LRU": {
+            "capacity_objects": 8385,
+            "object_misses": 925352,
+            "object_miss_ratio": 0.925352,
+            "byte_miss_ratio": 0.891344
+          },
+          "CLOCK": {
+            "capacity_objects": 8385,
+            "object_misses": 922819,
+            "object_miss_ratio": 0.922819,
+            "byte_miss_ratio": 0.887538
+          },
+          "LFU": {
+            "capacity_objects": 8385,
+            "object_misses": 915940,
+            "object_miss_ratio": 0.91594,
+            "byte_miss_ratio": 0.880102
+          },
+          "SIEVE": {
+            "capacity_objects": 8385,
+            "object_misses": 909578,
+            "object_miss_ratio": 0.909578,
+            "byte_miss_ratio": 0.869816
+          },
+          "BELADY_MIN": {
+            "capacity_objects": 8385,
+            "object_misses": 851562,
+            "object_miss_ratio": 0.851562,
+            "byte_miss_ratio": 0.797752
+          }
+        },
+        "0.02": {
+          "FIFO": {
+            "capacity_objects": 16770,
+            "object_misses": 919090,
+            "object_miss_ratio": 0.91909,
+            "byte_miss_ratio": 0.883246
+          },
+          "LRU": {
+            "capacity_objects": 16770,
+            "object_misses": 912304,
+            "object_miss_ratio": 0.912304,
+            "byte_miss_ratio": 0.873053
+          },
+          "CLOCK": {
+            "capacity_objects": 16770,
+            "object_misses": 909735,
+            "object_miss_ratio": 0.909735,
+            "byte_miss_ratio": 0.869308
+          },
+          "LFU": {
+            "capacity_objects": 16770,
+            "object_misses": 896229,
+            "object_miss_ratio": 0.896229,
+            "byte_miss_ratio": 0.852017
+          },
+          "SIEVE": {
+            "capacity_objects": 16770,
+            "object_misses": 896229,
+            "object_miss_ratio": 0.896229,
+            "byte_miss_ratio": 0.852017
+          },
+          "BELADY_MIN": {
+            "capacity_objects": 16770,
+            "object_misses": 840549,
+            "object_miss_ratio": 0.840549,
+            "byte_miss_ratio": 0.785498
+          }
+        },
+        "0.05": {
+          "FIFO": {
+            "capacity_objects": 41926,
+            "object_misses": 900381,
+            "object_miss_ratio": 0.900381,
+            "byte_miss_ratio": 0.857922
+          },
+          "LRU": {
+            "capacity_objects": 41926,
+            "object_misses": 893111,
+            "object_miss_ratio": 0.893111,
+            "byte_miss_ratio": 0.847634
+          },
+          "CLOCK": {
+            "capacity_objects": 41926,
+            "object_misses": 890182,
+            "object_miss_ratio": 0.890182,
+            "byte_miss_ratio": 0.843694
+          },
+          "LFU": {
+            "capacity_objects": 41926,
+            "object_misses": 878113,
+            "object_miss_ratio": 0.878113,
+            "byte_miss_ratio": 0.828708
+          },
+          "SIEVE": {
+            "capacity_objects": 41926,
+            "object_misses": 878113,
+            "object_miss_ratio": 0.878113,
+            "byte_miss_ratio": 0.828708
+          },
+          "BELADY_MIN": {
+            "capacity_objects": 41926,
+            "object_misses": 838523,
+            "object_miss_ratio": 0.838523,
+            "byte_miss_ratio": 0.783359
+          }
+        },
+        "0.1": {
+          "FIFO": {
+            "capacity_objects": 83852,
+            "object_misses": 885485,
+            "object_miss_ratio": 0.885485,
+            "byte_miss_ratio": 0.838601
+          },
+          "LRU": {
+            "capacity_objects": 83852,
+            "object_misses": 878142,
+            "object_miss_ratio": 0.878142,
+            "byte_miss_ratio": 0.828921
+          },
+          "CLOCK": {
+            "capacity_objects": 83852,
+            "object_misses": 875181,
+            "object_miss_ratio": 0.875181,
+            "byte_miss_ratio": 0.825154
+          },
+          "LFU": {
+            "capacity_objects": 83852,
+            "object_misses": 866661,
+            "object_miss_ratio": 0.866661,
+            "byte_miss_ratio": 0.814825
+          },
+          "SIEVE": {
+            "capacity_objects": 83852,
+            "object_misses": 866661,
+            "object_miss_ratio": 0.866661,
+            "byte_miss_ratio": 0.814825
+          },
+          "BELADY_MIN": {
+            "capacity_objects": 83852,
+            "object_misses": 838523,
+            "object_miss_ratio": 0.838523,
+            "byte_miss_ratio": 0.783359
+          }
+        },
+        "0.2": {
+          "FIFO": {
+            "capacity_objects": 167705,
+            "object_misses": 870677,
+            "object_miss_ratio": 0.870677,
+            "byte_miss_ratio": 0.820317
+          },
+          "LRU": {
+            "capacity_objects": 167705,
+            "object_misses": 863752,
+            "object_miss_ratio": 0.863752,
+            "byte_miss_ratio": 0.811779
+          },
+          "CLOCK": {
+            "capacity_objects": 167705,
+            "object_misses": 860566,
+            "object_miss_ratio": 0.860566,
+            "byte_miss_ratio": 0.807877
+          },
+          "LFU": {
+            "capacity_objects": 167705,
+            "object_misses": 856540,
+            "object_miss_ratio": 0.85654,
+            "byte_miss_ratio": 0.80314
+          },
+          "SIEVE": {
+            "capacity_objects": 167705,
+            "object_misses": 856540,
+            "object_miss_ratio": 0.85654,
+            "byte_miss_ratio": 0.80314
+          },
+          "BELADY_MIN": {
+            "capacity_objects": 167705,
+            "object_misses": 838523,
+            "object_miss_ratio": 0.838523,
+            "byte_miss_ratio": 0.783359
+          }
+        }
+      },
+      "byte_mode": {
+        "0.01": {
+          "FIFO": {
+            "capacity_bytes": 597183,
+            "object_misses": 932322,
+            "object_miss_ratio": 0.932322,
+            "byte_misses": 68756383,
+            "byte_miss_ratio": 0.901917
+          },
+          "LRU": {
+            "capacity_bytes": 597183,
+            "object_misses": 926100,
+            "object_miss_ratio": 0.9261,
+            "byte_misses": 68033600,
+            "byte_miss_ratio": 0.892436
+          },
+          "CLOCK": {
+            "capacity_bytes": 597183,
+            "object_misses": 923731,
+            "object_miss_ratio": 0.923731,
+            "byte_misses": 67761665,
+            "byte_miss_ratio": 0.888869
+          },
+          "LFU": {
+            "capacity_bytes": 597183,
+            "object_misses": 926737,
+            "object_miss_ratio": 0.926737,
+            "byte_misses": 68364897,
+            "byte_miss_ratio": 0.896782
+          },
+          "SIEVE": {
+            "capacity_bytes": 597183,
+            "object_misses": 912349,
+            "object_miss_ratio": 0.912349,
+            "byte_misses": 66587922,
+            "byte_miss_ratio": 0.873472
+          },
+          "BELADY_MIN": {
+            "capacity_bytes": 597183,
+            "object_misses": 856044,
+            "object_miss_ratio": 0.856044,
+            "byte_misses": 61193175,
+            "byte_miss_ratio": 0.802706
+          }
+        },
+        "0.02": {
+          "FIFO": {
+            "capacity_bytes": 1194365,
+            "object_misses": 919670,
+            "object_miss_ratio": 0.91967,
+            "byte_misses": 67399595,
+            "byte_miss_ratio": 0.884119
+          },
+          "LRU": {
+            "capacity_bytes": 1194365,
+            "object_misses": 912986,
+            "object_miss_ratio": 0.912986,
+            "byte_misses": 66634985,
+            "byte_miss_ratio": 0.87409
+          },
+          "CLOCK": {
+            "capacity_bytes": 1194365,
+            "object_misses": 910591,
+            "object_miss_ratio": 0.910591,
+            "byte_misses": 66364052,
+            "byte_miss_ratio": 0.870536
+          },
+          "LFU": {
+            "capacity_bytes": 1194365,
+            "object_misses": 905290,
+            "object_miss_ratio": 0.90529,
+            "byte_misses": 66008607,
+            "byte_miss_ratio": 0.865873
+          },
+          "SIEVE": {
+            "capacity_bytes": 1194365,
+            "object_misses": 900694,
+            "object_miss_ratio": 0.900694,
+            "byte_misses": 65433876,
+            "byte_miss_ratio": 0.858334
+          },
+          "BELADY_MIN": {
+            "capacity_bytes": 1194365,
+            "object_misses": 844125,
+            "object_miss_ratio": 0.844125,
+            "byte_misses": 60177014,
+            "byte_miss_ratio": 0.789377
+          }
+        },
+        "0.05": {
+          "FIFO": {
+            "capacity_bytes": 2985913,
+            "object_misses": 900789,
+            "object_miss_ratio": 0.900789,
+            "byte_misses": 65446215,
+            "byte_miss_ratio": 0.858496
+          },
+          "LRU": {
+            "capacity_bytes": 2985913,
+            "object_misses": 893627,
+            "object_miss_ratio": 0.893627,
+            "byte_misses": 64673388,
+            "byte_miss_ratio": 0.848358
+          },
+          "CLOCK": {
+            "capacity_bytes": 2985913,
+            "object_misses": 890821,
+            "object_miss_ratio": 0.890821,
+            "byte_misses": 64383599,
+            "byte_miss_ratio": 0.844557
+          },
+          "LFU": {
+            "capacity_bytes": 2985913,
+            "object_misses": 880404,
+            "object_miss_ratio": 0.880404,
+            "byte_misses": 63406903,
+            "byte_miss_ratio": 0.831745
+          },
+          "SIEVE": {
+            "capacity_bytes": 2985913,
+            "object_misses": 880404,
+            "object_miss_ratio": 0.880404,
+            "byte_misses": 63406903,
+            "byte_miss_ratio": 0.831745
+          },
+          "BELADY_MIN": {
+            "capacity_bytes": 2985913,
+            "object_misses": 838523,
+            "object_miss_ratio": 0.838523,
+            "byte_misses": 59718268,
+            "byte_miss_ratio": 0.783359
+          }
+        },
+        "0.1": {
+          "FIFO": {
+            "capacity_bytes": 5971827,
+            "object_misses": 885726,
+            "object_miss_ratio": 0.885726,
+            "byte_misses": 63955149,
+            "byte_miss_ratio": 0.838937
+          },
+          "LRU": {
+            "capacity_bytes": 5971827,
+            "object_misses": 878415,
+            "object_miss_ratio": 0.878415,
+            "byte_misses": 63217794,
+            "byte_miss_ratio": 0.829264
+          },
+          "CLOCK": {
+            "capacity_bytes": 5971827,
+            "object_misses": 875637,
+            "object_miss_ratio": 0.875637,
+            "byte_misses": 62946388,
+            "byte_miss_ratio": 0.825704
+          },
+          "LFU": {
+            "capacity_bytes": 5971827,
+            "object_misses": 867659,
+            "object_miss_ratio": 0.867659,
+            "byte_misses": 62211798,
+            "byte_miss_ratio": 0.816068
+          },
+          "SIEVE": {
+            "capacity_bytes": 5971827,
+            "object_misses": 867659,
+            "object_miss_ratio": 0.867659,
+            "byte_misses": 62211798,
+            "byte_miss_ratio": 0.816068
+          },
+          "BELADY_MIN": {
+            "capacity_bytes": 5971827,
+            "object_misses": 838523,
+            "object_miss_ratio": 0.838523,
+            "byte_misses": 59718268,
+            "byte_miss_ratio": 0.783359
+          }
+        },
+        "0.2": {
+          "FIFO": {
+            "capacity_bytes": 11943654,
+            "object_misses": 870751,
+            "object_miss_ratio": 0.870751,
+            "byte_misses": 62542738,
+            "byte_miss_ratio": 0.820409
+          },
+          "LRU": {
+            "capacity_bytes": 11943654,
+            "object_misses": 863876,
+            "object_miss_ratio": 0.863876,
+            "byte_misses": 61896928,
+            "byte_miss_ratio": 0.811938
+          },
+          "CLOCK": {
+            "capacity_bytes": 11943654,
+            "object_misses": 860929,
+            "object_miss_ratio": 0.860929,
+            "byte_misses": 61623192,
+            "byte_miss_ratio": 0.808347
+          },
+          "LFU": {
+            "capacity_bytes": 11943654,
+            "object_misses": 856888,
+            "object_miss_ratio": 0.856888,
+            "byte_misses": 61259085,
+            "byte_miss_ratio": 0.803571
+          },
+          "SIEVE": {
+            "capacity_bytes": 11943654,
+            "object_misses": 856888,
+            "object_miss_ratio": 0.856888,
+            "byte_misses": 61259085,
+            "byte_miss_ratio": 0.803571
+          },
+          "BELADY_MIN": {
+            "capacity_bytes": 11943654,
+            "object_misses": 838523,
+            "object_miss_ratio": 0.838523,
+            "byte_misses": 59718268,
+            "byte_miss_ratio": 0.783359
+          }
+        }
+      }
+    },
+    "cluster052": {
+      "trace_stats": {
+        "cluster": "cluster052",
+        "total_requests": 1000000,
+        "malformed_rows": 0,
+        "unique_keys": 255333,
+        "one_hit_wonder_ratio": 0.5156,
+        "footprint_mb": 55.01,
+        "time_span_sec": 58,
+        "non_monotonic_timestamps": 92,
+        "zero_val_size_read_ratio": 0.0242,
+        "op_counts": {
+          "get": 892847,
+          "add": 44794,
+          "gets": 28696,
+          "cas": 25213,
+          "delete": 8338,
+          "set": 112
+        },
+        "active_requests_excl_delete": 991662,
+        "skipped_deletes": 8338,
+        "backfilled_zero_val_reads": 18477,
+        "canonical_footprint_bytes": 57549268,
+        "canonical_footprint_mb": 54.88
+      },
+      "object_mode": {
+        "0.01": {
+          "FIFO": {
+            "capacity_objects": 2473,
+            "object_misses": 535849,
+            "object_miss_ratio": 0.540354,
+            "byte_miss_ratio": 0.483819
+          },
+          "LRU": {
+            "capacity_objects": 2473,
+            "object_misses": 511518,
+            "object_miss_ratio": 0.515819,
+            "byte_miss_ratio": 0.458651
+          },
+          "CLOCK": {
+            "capacity_objects": 2473,
+            "object_misses": 511125,
+            "object_miss_ratio": 0.515423,
+            "byte_miss_ratio": 0.45959
+          },
+          "LFU": {
+            "capacity_objects": 2473,
+            "object_misses": 704729,
+            "object_miss_ratio": 0.710654,
+            "byte_miss_ratio": 0.647676
+          },
+          "SIEVE": {
+            "capacity_objects": 2473,
+            "object_misses": 509290,
+            "object_miss_ratio": 0.513572,
+            "byte_miss_ratio": 0.465062
+          },
+          "BELADY_MIN": {
+            "capacity_objects": 2473,
+            "object_misses": 372252,
+            "object_miss_ratio": 0.375382,
+            "byte_miss_ratio": 0.330316
+          }
+        },
+        "0.02": {
+          "FIFO": {
+            "capacity_objects": 4946,
+            "object_misses": 484101,
+            "object_miss_ratio": 0.488171,
+            "byte_miss_ratio": 0.432588
+          },
+          "LRU": {
+            "capacity_objects": 4946,
+            "object_misses": 457223,
+            "object_miss_ratio": 0.461067,
+            "byte_miss_ratio": 0.405721
+          },
+          "CLOCK": {
+            "capacity_objects": 4946,
+            "object_misses": 456637,
+            "object_miss_ratio": 0.460476,
+            "byte_miss_ratio": 0.405118
+          },
+          "LFU": {
+            "capacity_objects": 4946,
+            "object_misses": 646868,
+            "object_miss_ratio": 0.652307,
+            "byte_miss_ratio": 0.594589
+          },
+          "SIEVE": {
+            "capacity_objects": 4946,
+            "object_misses": 448486,
+            "object_miss_ratio": 0.452257,
+            "byte_miss_ratio": 0.40379
+          },
+          "BELADY_MIN": {
+            "capacity_objects": 4946,
+            "object_misses": 332042,
+            "object_miss_ratio": 0.334834,
+            "byte_miss_ratio": 0.295182
+          }
+        },
+        "0.05": {
+          "FIFO": {
+            "capacity_objects": 12365,
+            "object_misses": 420285,
+            "object_miss_ratio": 0.423819,
+            "byte_miss_ratio": 0.373734
+          },
+          "LRU": {
+            "capacity_objects": 12365,
+            "object_misses": 392182,
+            "object_miss_ratio": 0.39548,
+            "byte_miss_ratio": 0.347532
+          },
+          "CLOCK": {
+            "capacity_objects": 12365,
+            "object_misses": 392032,
+            "object_miss_ratio": 0.395328,
+            "byte_miss_ratio": 0.346723
+          },
+          "LFU": {
+            "capacity_objects": 12365,
+            "object_misses": 554176,
+            "object_miss_ratio": 0.558836,
+            "byte_miss_ratio": 0.500658
+          },
+          "SIEVE": {
+            "capacity_objects": 12365,
+            "object_misses": 378458,
+            "object_miss_ratio": 0.38164,
+            "byte_miss_ratio": 0.335459
+          },
+          "BELADY_MIN": {
+            "capacity_objects": 12365,
+            "object_misses": 286132,
+            "object_miss_ratio": 0.288538,
+            "byte_miss_ratio": 0.25387
+          }
+        },
+        "0.1": {
+          "FIFO": {
+            "capacity_objects": 24731,
+            "object_misses": 375828,
+            "object_miss_ratio": 0.378988,
+            "byte_miss_ratio": 0.334248
+          },
+          "LRU": {
+            "capacity_objects": 24731,
+            "object_misses": 348257,
+            "object_miss_ratio": 0.351185,
+            "byte_miss_ratio": 0.309351
+          },
+          "CLOCK": {
+            "capacity_objects": 24731,
+            "object_misses": 347369,
+            "object_miss_ratio": 0.35029,
+            "byte_miss_ratio": 0.307335
+          },
+          "LFU": {
+            "capacity_objects": 24731,
+            "object_misses": 473306,
+            "object_miss_ratio": 0.477286,
+            "byte_miss_ratio": 0.424288
+          },
+          "SIEVE": {
+            "capacity_objects": 24731,
+            "object_misses": 334822,
+            "object_miss_ratio": 0.337637,
+            "byte_miss_ratio": 0.295735
+          },
+          "BELADY_MIN": {
+            "capacity_objects": 24731,
+            "object_misses": 258505,
+            "object_miss_ratio": 0.260679,
+            "byte_miss_ratio": 0.228232
+          }
+        },
+        "0.2": {
+          "FIFO": {
+            "capacity_objects": 49461,
+            "object_misses": 332362,
+            "object_miss_ratio": 0.335157,
+            "byte_miss_ratio": 0.295646
+          },
+          "LRU": {
+            "capacity_objects": 49461,
+            "object_misses": 306805,
+            "object_miss_ratio": 0.309385,
+            "byte_miss_ratio": 0.272883
+          },
+          "CLOCK": {
+            "capacity_objects": 49461,
+            "object_misses": 306839,
+            "object_miss_ratio": 0.309419,
+            "byte_miss_ratio": 0.271825
+          },
+          "LFU": {
+            "capacity_objects": 49461,
+            "object_misses": 391316,
+            "object_miss_ratio": 0.394606,
+            "byte_miss_ratio": 0.347933
+          },
+          "SIEVE": {
+            "capacity_objects": 49461,
+            "object_misses": 298992,
+            "object_miss_ratio": 0.301506,
+            "byte_miss_ratio": 0.263499
+          },
+          "BELADY_MIN": {
+            "capacity_objects": 49461,
+            "object_misses": 247307,
+            "object_miss_ratio": 0.249386,
+            "byte_miss_ratio": 0.21852
+          }
+        }
+      },
+      "byte_mode": {
+        "0.01": {
+          "FIFO": {
+            "capacity_bytes": 575493,
+            "object_misses": 537511,
+            "object_miss_ratio": 0.54203,
+            "byte_misses": 127875540,
+            "byte_miss_ratio": 0.485556
+          },
+          "LRU": {
+            "capacity_bytes": 575493,
+            "object_misses": 514905,
+            "object_miss_ratio": 0.519234,
+            "byte_misses": 121745302,
+            "byte_miss_ratio": 0.462279
+          },
+          "CLOCK": {
+            "capacity_bytes": 575493,
+            "object_misses": 514511,
+            "object_miss_ratio": 0.518837,
+            "byte_misses": 122016533,
+            "byte_miss_ratio": 0.463309
+          },
+          "LFU": {
+            "capacity_bytes": 575493,
+            "object_misses": 639948,
+            "object_miss_ratio": 0.645329,
+            "byte_misses": 157104028,
+            "byte_miss_ratio": 0.59654
+          },
+          "SIEVE": {
+            "capacity_bytes": 575493,
+            "object_misses": 516598,
+            "object_miss_ratio": 0.520942,
+            "byte_misses": 124610712,
+            "byte_miss_ratio": 0.473159
+          },
+          "BELADY_MIN": {
+            "capacity_bytes": 575493,
+            "object_misses": 375594,
+            "object_miss_ratio": 0.378752,
+            "byte_misses": 87837591,
+            "byte_miss_ratio": 0.333528
+          }
+        },
+        "0.02": {
+          "FIFO": {
+            "capacity_bytes": 1150985,
+            "object_misses": 484886,
+            "object_miss_ratio": 0.488963,
+            "byte_misses": 114138859,
+            "byte_miss_ratio": 0.433397
+          },
+          "LRU": {
+            "capacity_bytes": 1150985,
+            "object_misses": 459074,
+            "object_miss_ratio": 0.462934,
+            "byte_misses": 107324429,
+            "byte_miss_ratio": 0.407522
+          },
+          "CLOCK": {
+            "capacity_bytes": 1150985,
+            "object_misses": 459136,
+            "object_miss_ratio": 0.462996,
+            "byte_misses": 107329430,
+            "byte_miss_ratio": 0.407541
+          },
+          "LFU": {
+            "capacity_bytes": 1150985,
+            "object_misses": 586918,
+            "object_miss_ratio": 0.591853,
+            "byte_misses": 143794270,
+            "byte_miss_ratio": 0.546001
+          },
+          "SIEVE": {
+            "capacity_bytes": 1150985,
+            "object_misses": 455413,
+            "object_miss_ratio": 0.459242,
+            "byte_misses": 108301603,
+            "byte_miss_ratio": 0.411232
+          },
+          "BELADY_MIN": {
+            "capacity_bytes": 1150985,
+            "object_misses": 333411,
+            "object_miss_ratio": 0.336214,
+            "byte_misses": 78067144,
+            "byte_miss_ratio": 0.296429
+          }
+        },
+        "0.05": {
+          "FIFO": {
+            "capacity_bytes": 2877463,
+            "object_misses": 420667,
+            "object_miss_ratio": 0.424204,
+            "byte_misses": 98512675,
+            "byte_miss_ratio": 0.374063
+          },
+          "LRU": {
+            "capacity_bytes": 2877463,
+            "object_misses": 392971,
+            "object_miss_ratio": 0.396275,
+            "byte_misses": 91708577,
+            "byte_miss_ratio": 0.348227
+          },
+          "CLOCK": {
+            "capacity_bytes": 2877463,
+            "object_misses": 393589,
+            "object_miss_ratio": 0.396898,
+            "byte_misses": 91653395,
+            "byte_miss_ratio": 0.348017
+          },
+          "LFU": {
+            "capacity_bytes": 2877463,
+            "object_misses": 510690,
+            "object_miss_ratio": 0.514984,
+            "byte_misses": 123446115,
+            "byte_miss_ratio": 0.468737
+          },
+          "SIEVE": {
+            "capacity_bytes": 2877463,
+            "object_misses": 383406,
+            "object_miss_ratio": 0.38663,
+            "byte_misses": 89812289,
+            "byte_miss_ratio": 0.341026
+          },
+          "BELADY_MIN": {
+            "capacity_bytes": 2877463,
+            "object_misses": 287189,
+            "object_miss_ratio": 0.289604,
+            "byte_misses": 67153198,
+            "byte_miss_ratio": 0.254987
+          }
+        },
+        "0.1": {
+          "FIFO": {
+            "capacity_bytes": 5754927,
+            "object_misses": 376235,
+            "object_miss_ratio": 0.379398,
+            "byte_misses": 88120243,
+            "byte_miss_ratio": 0.334601
+          },
+          "LRU": {
+            "capacity_bytes": 5754927,
+            "object_misses": 348750,
+            "object_miss_ratio": 0.351682,
+            "byte_misses": 81595122,
+            "byte_miss_ratio": 0.309825
+          },
+          "CLOCK": {
+            "capacity_bytes": 5754927,
+            "object_misses": 348564,
+            "object_miss_ratio": 0.351495,
+            "byte_misses": 81219997,
+            "byte_miss_ratio": 0.3084
+          },
+          "LFU": {
+            "capacity_bytes": 5754927,
+            "object_misses": 446207,
+            "object_miss_ratio": 0.449959,
+            "byte_misses": 107066608,
+            "byte_miss_ratio": 0.406543
+          },
+          "SIEVE": {
+            "capacity_bytes": 5754927,
+            "object_misses": 338208,
+            "object_miss_ratio": 0.341052,
+            "byte_misses": 78613540,
+            "byte_miss_ratio": 0.298504
+          },
+          "BELADY_MIN": {
+            "capacity_bytes": 5754927,
+            "object_misses": 259131,
+            "object_miss_ratio": 0.26131,
+            "byte_misses": 60245633,
+            "byte_miss_ratio": 0.228759
+          }
+        },
+        "0.2": {
+          "FIFO": {
+            "capacity_bytes": 11509854,
+            "object_misses": 332682,
+            "object_miss_ratio": 0.335479,
+            "byte_misses": 77928441,
+            "byte_miss_ratio": 0.295902
+          },
+          "LRU": {
+            "capacity_bytes": 11509854,
+            "object_misses": 307207,
+            "object_miss_ratio": 0.30979,
+            "byte_misses": 71958435,
+            "byte_miss_ratio": 0.273233
+          },
+          "CLOCK": {
+            "capacity_bytes": 11509854,
+            "object_misses": 307640,
+            "object_miss_ratio": 0.310227,
+            "byte_misses": 71769426,
+            "byte_miss_ratio": 0.272516
+          },
+          "LFU": {
+            "capacity_bytes": 11509854,
+            "object_misses": 375680,
+            "object_miss_ratio": 0.378839,
+            "byte_misses": 89079830,
+            "byte_miss_ratio": 0.338245
+          },
+          "SIEVE": {
+            "capacity_bytes": 11509854,
+            "object_misses": 300185,
+            "object_miss_ratio": 0.302709,
+            "byte_misses": 69720080,
+            "byte_miss_ratio": 0.264734
+          },
+          "BELADY_MIN": {
+            "capacity_bytes": 11509854,
+            "object_misses": 247307,
+            "object_miss_ratio": 0.249386,
+            "byte_misses": 57549268,
+            "byte_miss_ratio": 0.21852
+          }
+        }
+      }
+    }
+  }
+}

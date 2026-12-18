@@ -1,0 +1,13 @@
+{
+  "dataset_source": "twitter/cache-trace (USENIX OSDI 2020, CC-BY 4.0)",
+  "pinned_commit": "24347f630eca15f157a5f0e5925170c7a58815a6",
+  "clusters": [
+    "cluster017",
+    "cluster024",
+    "cluster045",
+    "cluster052"
+  ],
+  "seed": 42,
+  "working_set_cache_fractions": [0.01, 0.02, 0.05, 0.10, 0.20],
+  "algorithms": ["FIFO", "LRU", "CLOCK", "LFU", "SIEVE", "BELADY_MIN"]
+}
