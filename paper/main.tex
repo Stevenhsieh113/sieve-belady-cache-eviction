@@ -1,21 +1,33 @@
-\documentclass[11pt]{article}
+\documentclass{article}
 
-% Official single-column arXiv preprint style
 \usepackage{arxiv}
-\usepackage[T1]{fontenc}
-\usepackage[utf8]{inputenc}
-\usepackage{microtype}
+
+\usepackage[utf8]{inputenc} % allow utf-8 input
+\usepackage[T1]{fontenc}    % use 8-bit T1 fonts
+\usepackage{hyperref}       % hyperlinks
+\usepackage{url}            % simple URL typesetting
+\usepackage{booktabs}       % professional-quality tables
+\usepackage{amsfonts}       % blackboard math symbols
 \usepackage{amsmath,amssymb}
-\usepackage{booktabs}
+\usepackage{nicefrac}       % compact symbols for 1/2, etc.
+\usepackage{microtype}      % microtypography
 \usepackage{graphicx}
 \usepackage[numbers,sort&compress]{natbib}
-\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\usepackage{doi}
+\usepackage{placeins}       % \FloatBarrier
 
-\setlength{\parskip}{0.45em}
-\setlength{\parindent}{0pt}
+% Keywords format: bold "Keywords" label with middle-dot separators
+\makeatletter
+\@ifundefined{keywords}{}{\let\keywords\undefined}
+\makeatother
+\newcommand{\keywords}[1]{%
+  \par\addvspace\medskipamount
+  \noindent\textbf{Keywords}\enspace
+  {\def\and{\ \textperiodcentered\ }\ignorespaces#1\par}}
 
 \title{How Close Is SIEVE to Clairvoyance?\\Re-evaluating Lazy-Promotion Cache Eviction Under Object-Count and Variable Byte-Capacity Constraints}
-\shorttitle{How Close Is SIEVE to Clairvoyance?}
+
+\date{December 2026}
 
 \author{
   Kun-Lin Hsieh (112502564)\\
@@ -23,7 +35,16 @@
   \texttt{HW3: AI-Assisted Mini-Thesis}
 }
 
-\date{December 2026}
+% Override the short title in the running header
+\renewcommand{\shorttitle}{How Close Is SIEVE to Clairvoyance?}
+
+%%% Add PDF metadata
+\hypersetup{
+  pdftitle={How Close Is SIEVE to Clairvoyance? Re-evaluating Lazy-Promotion Cache Eviction Under Object-Count and Variable Byte-Capacity Constraints},
+  pdfsubject={cs.OS, cs.PF},
+  pdfauthor={Kun-Lin Hsieh},
+  pdfkeywords={Cache Eviction, SIEVE, Belady's MIN, Key-Value Caches, Trace-Driven Simulation},
+}
 
 \begin{document}
 \maketitle
@@ -32,10 +53,12 @@
 In-memory key-value caches rely on low-overhead eviction policies to absorb skewed read traffic under tight DRAM budgets. Recent work introduced SIEVE, a single-queue eviction algorithm with a moving scan hand, and showed lower object miss ratios than Least Recently Used (LRU) and CLOCK under uniform object-count capacity assumptions. Two practical questions remain open when interpreting those gains on raw production logs: how much of the remaining gap to the offline clairvoyant benchmark (Belady's MIN) SIEVE actually closes, and whether its advantage persists when cache capacity is enforced in bytes across heterogeneous key-value object sizes and raw logging quirks such as zero-valued miss records. We build an invariant-checked trace-driven simulator from scratch and replay 3,991,662 active requests across four open-source Twitter production cache clusters (\texttt{cluster017}, \texttt{cluster024}, \texttt{cluster045}, and \texttt{cluster052}) spanning working-set capacities from 1\% to 20\%. Under object-count capacity, SIEVE achieves the lowest (or tied-lowest) miss ratio among all tested online policies (FIFO, LRU, CLOCK, LFU, and SIEVE) in every cluster and capacity, closing 1.6\% to 52.5\% of the gap between LRU and Belady's MIN (14.97\% to 35.28\% at 10\% capacity) while avoiding LFU's severe degradation under churn (+35.9\% higher miss ratio than LRU on \texttt{cluster052} at 10\% capacity). Under variable byte-capacity constraints, SIEVE attains the lowest object miss ratio in 19 of 20 cluster-capacity settings and the lowest byte miss ratio in 18 of 20. Its exceptions cluster on \texttt{cluster052} at the 1\% and 2\% budgets, where size-oblivious retention of multi-kilobyte items can displace dozens of compact 54-byte entries (at 1\% capacity, SIEVE's object miss ratio is 0.5209 versus 0.5192 for LRU). All code, SHA-256 trace manifests, unit tests, and figure scripts reproduce deterministically from a single command.
 \end{abstract}
 
+\keywords{Cache Eviction \and SIEVE \and Belady's MIN \and Key-Value Caches \and Trace-Driven Simulation}
+
 \section{Introduction}
 In-memory key-value caches such as Memcached and Twemcache sit in front of persistent storage engines to bound read tail latency and backend request amplification~\cite{yang2020twitter}. Because DRAM capacity is a small fraction of total dataset footprint, the eviction algorithm directly governs the cache miss ratio. Decades of caching research produced increasingly intricate policies---such as ARC~\cite{megiddo2003arc} and frequency-based schemes---that trade per-hit metadata manipulation and lock contention for lower miss ratios. More recently, Yang et al.~\cite{yang2023fifo} and Zhang et al.~\cite{zhang2024sieve} demonstrated that simple FIFO-based queues equipped with lazy promotion and quick demotion can outperform LRU on skewed web workloads. In particular, SIEVE~\cite{zhang2024sieve} maintains a single FIFO queue, one visited bit per resident object, and a persistent scan pointer (\emph{hand}) that sifts out newly inserted one-hit wonders without moving hit objects to the queue head.
 
-Despite SIEVE's strong empirical showing, standard evaluations leave two questions under-explored for practitioners inspecting raw production traces. First, relative reductions over FIFO or LRU alone do not reveal whether an online policy is approaching fundamental workload limits or leaving wide headroom relative to an offline clairvoyant oracle~\cite{belady1966study}, especially when compulsory cold misses dominate scan-heavy clusters. Second, object-count capacity, in which every object occupies a single slot (as in the \texttt{--ignore-obj-size 1} option of libCacheSim), ignores object size entirely, and it is unclear how much of SIEVE's advantage survives once capacity is measured in bytes. In raw Twitter Twemcache traces~\cite{yang2020twitter}, object sizes vary by nearly two orders of magnitude within a single cluster, and cache-miss \texttt{get} log entries frequently record \texttt{value\_size = 0} until a subsequent write supplies the payload length.
+Despite SIEVE's strong empirical showing, standard evaluations leave two questions under-explored for practitioners inspecting raw production traces. First, relative reductions over FIFO or LRU alone do not reveal whether an online policy is approaching fundamental workload limits or leaving wide headroom relative to an offline clairvoyant oracle~\cite{belady1966study}, especially when compulsory cold misses dominate scan-heavy clusters. Second, object-count capacity, in which every object occupies a single slot (as in the \texttt{-{}-ignore-obj-size 1} option of libCacheSim), ignores object size entirely, and it is unclear how much of SIEVE's advantage survives once capacity is measured in bytes. In raw Twitter Twemcache traces~\cite{yang2020twitter}, object sizes vary by nearly two orders of magnitude within a single cluster, and cache-miss \texttt{get} log entries frequently record \texttt{value\_size = 0} until a subsequent write supplies the payload length.
 
 In this mini-thesis, we conduct a self-contained, reproducible re-evaluation of SIEVE against FIFO, LRU, CLOCK, in-cache LFU, and offline Belady's MIN~\cite{belady1966study} across four open-source Twitter production clusters totaling four million logged requests. Specifically, we test the claim that SIEVE narrows the LRU-to-Belady miss-ratio gap across diverse one-hit-wonder ratios under object-count constraints, and examine where size-oblivious eviction alters this ranking under byte-capacity constraints. Rather than treating external C++ simulators as black boxes, we implement all six policies over compact array-backed intrusive queues, verify Belady's optimality inequality via automated assertions on every run, and document raw trace anomalies directly from the CSV logs.
 
@@ -52,7 +75,7 @@ We use four clusters from the open-source \texttt{twitter/cache-trace} repositor
 
 \begin{table}[t]
 \centering
-\caption{Raw workload statistics and production logging anomalies across the four Twitter Twemcache clusters ($1{,}000{,}000$ raw rows per cluster). Footprint is the sum of canonical object sizes over unique keys (Section~3.2), in MiB.}
+\caption{Raw workload statistics and production logging anomalies across the four Twitter Twemcache clusters ($1{,}000{,}000$ raw rows per cluster). Footprint is the sum of canonical object sizes over unique keys (Section~3.2), in MiB. One-hit ratios are computed over all raw keys, including the 8,026 delete-only keys in \texttt{cluster052}.}
 \label{tab:traces}
 \small
 \begin{tabular}{lrrrrrr}
@@ -78,7 +101,7 @@ Direct inspection of the raw CSV logs revealed three production artifacts summar
 We implement FIFO, LRU, CLOCK, in-cache LFU (min-heap with oldest-touch tie-breaking), SIEVE (Algorithm~1 of~\cite{zhang2024sieve}), and \texttt{BELADY\_MIN} in pure Python over dense integer key IDs $u \in \{0, \dots, U-1\}$ and array-backed doubly linked lists. Every cluster is replayed at five working-set fractions $f \in \{1\%, 2\%, 5\%, 10\%, 20\%\}$ under two capacity definitions:
 \begin{itemize}
   \item \textbf{Object-Count Mode:} capacity $C_{\text{obj}} = \text{round}(f \cdot U)$ objects, where each resident key costs 1 unit.
-     \item \textbf{Byte-Capacity Mode:} capacity $C_{\text{byte}} = \text{round}(f \cdot \sum_{u=0}^{U-1} s_u)$ bytes, where resident key $u$ costs its canonical byte size $s_u$, and admitting a large object evicts multiple candidates until $\text{used} + s_x \le C_{\text{byte}}$.
+  \item \textbf{Byte-Capacity Mode:} capacity $C_{\text{byte}} = \text{round}(f \cdot \sum_{u=0}^{U-1} s_u)$ bytes, where resident key $u$ costs its canonical byte size $s_u$, and admitting a large object evicts multiple candidates until $\text{used} + s_x \le C_{\text{byte}}$.
 \end{itemize}
 Canonical sizes $s_u$ are fixed per key before replay, so every online policy knows each object's size from its first access. This look-ahead is shared by all online policies and by \texttt{BELADY\_MIN}; we disclose its consequences in Section~\ref{sec:limitations}.
 To guard against silent implementation defects, every simulation run enforces runtime \texttt{assert} checks on capacity bounds ($0 \le \text{used} \le C$), miss bounds, and Belady's optimality theorem ($\text{misses}_{\text{BELADY}} \le \text{misses}_{\text{algo}}$ across all 20 cluster-capacity pairs in Object-Count Mode). A \texttt{pytest} suite additionally validates SIEVE's \texttt{hand} trajectory on hand-traced sequences, Zipfian streams, oversized object bypass, and zero-value CSV backfilling.
@@ -96,7 +119,7 @@ Figure~\ref{fig:obj_mrc} plots the Object Miss Ratio (OMR) curves across all fou
 
 \begin{table}[t]
 \centering
-\caption{Comparison at $10\%$ working-set capacity under Object-Count Mode (OMR) and Byte-Capacity Mode (OMR / BMR). Lowest online miss ratios in each column are marked in \textbf{bold}.}
+\caption{Comparison at $10\%$ working-set capacity under Object-Count Mode (OMR) and Byte-Capacity Mode (OMR / BMR). Lowest online miss ratios in each row are marked in \textbf{bold}.}
 \label{tab:ten_pct}
 \small
 \begin{tabular}{llcccccc}
@@ -131,7 +154,7 @@ On \texttt{cluster045}, all curves appear compressed above $0.838$ OMR in Figure
 While in-cache LFU performs competitively on stationary skewed reads (\texttt{cluster017} and \texttt{cluster045}), it degrades sharply on \texttt{cluster024} ($0.2672$ vs.\ $0.2445$ LRU at 10\%) and collapses on \texttt{cluster052}, where LFU's OMR reaches $0.4773$ at 10\% capacity ($35.9\%$ more misses than LRU's $0.3512$) and $0.7107$ at 1\% capacity. \texttt{cluster052} spans only 58 seconds and contains substantial \texttt{cas} and \texttt{gets} traffic (25,213 and 28,696 operations). We hypothesize that LFU's collapse here stems from items that accumulate high hit counts early and remain in its heap after their burst ends, starving newly active keys of cache space. We did not run a targeted experiment to confirm this mechanism. By contrast, SIEVE's visited bit is cleared whenever the \texttt{hand} passes, so a stale item can survive at most one scan cycle without a new hit.
 
 \subsection{Variable Byte-Capacity Mode and Boundary Reversal}
-Figures~\ref{fig:byte_mrc} and~\ref{fig:gap_bar} evaluate whether object-count rankings hold when the cache is constrained by byte footprint rather than slot count. SIEVE attains the lowest OMR (ties included) in 19 of the 20 \texttt{(cluster, capacity)} pairs and the lowest BMR in 18 of 20; every exception lies on \texttt{cluster052} at the 1\% and 2\% budgets. At 10\% byte capacity, SIEVE reduces BMR relative to LRU by $15.64\%$ on \texttt{cluster017} ($0.2593 \to 0.2187$), $11.40\%$ on \texttt{cluster024} ($0.2530 \to 0.2242$), and $3.65\%$ on \texttt{cluster052} ($0.3098 \to 0.2985$).
+Figures~\ref{fig:byte_mrc} and~\ref{fig:gap_bar} evaluate whether object-count rankings hold when the cache is constrained by byte footprint rather than slot count. SIEVE attains the lowest OMR (ties included) in 19 of the 20 \texttt{(cluster, capacity)} pairs and the lowest BMR in 18 of 20; every exception lies on \texttt{cluster052} at the 1\% and 2\% budgets. At 10\% byte capacity, SIEVE reduces OMR relative to LRU by $13.84\%$ on \texttt{cluster017} ($0.2786 \to 0.2401$), $11.87\%$ on \texttt{cluster024} ($0.2411 \to 0.2125$), and $3.02\%$ on \texttt{cluster052} ($0.3517 \to 0.3411$), matching Figure~\ref{fig:gap_bar}(b).
 
 \begin{figure}[t]
   \centering
@@ -147,17 +170,18 @@ Figures~\ref{fig:byte_mrc} and~\ref{fig:gap_bar} evaluate whether object-count r
   \label{fig:gap_bar}
 \end{figure}
 
-Byte-Capacity Mode does expose a boundary reversal on \texttt{cluster052} at the smallest budgets. At $1\%$ footprint ($575.5\text{ KB}$), SIEVE records a higher OMR than both LRU ($0.5209$ vs.\ $0.5192$) and CLOCK ($0.5188$), and a $2.36\%$ higher BMR than LRU ($0.4732$ vs.\ $0.4623$). At $2\%$, SIEVE's OMR is again the lowest ($0.4592$ vs.\ $0.4629$ for LRU), but its BMR is $0.91\%$ higher than LRU's ($0.4112$ vs.\ $0.4075$). From $5\%$ upward, SIEVE attains the lowest OMR and BMR in every cluster. A plausible explanation, which we did not test with a targeted ablation, is that \texttt{cluster052} mixes two tenant namespaces: compact 54-byte metadata entries (\texttt{yDqF:*}, 27-byte key + 27-byte value) and larger 200--2,050-byte objects (\texttt{q:q:1:*}). Because SIEVE is size-oblivious, retaining one visited $2\text{ KB}$ \texttt{q:q:1:*} item can force the eviction hand to discard up to 37 unvisited 54-byte entries, which may amplify churn when the cache is too small to hold the active working set~\cite{zhang2024sieve}.
+Byte-Capacity Mode does expose a boundary reversal on \texttt{cluster052} at the smallest budgets. At $1\%$ footprint ($575.5\text{ KB}$), SIEVE records a higher OMR than both LRU ($0.5209$ vs.\ $0.5192$) and CLOCK ($0.5188$), and a $2.35\%$ higher BMR than LRU ($0.4732$ vs.\ $0.4623$). At $2\%$, SIEVE's OMR is again the lowest ($0.4592$ vs.\ $0.4629$ for LRU), but its BMR is $0.91\%$ higher than LRU's ($0.4112$ vs.\ $0.4075$). From $5\%$ upward, SIEVE attains the lowest OMR and BMR in every cluster. A plausible explanation, which we did not test with a targeted ablation, is that \texttt{cluster052} mixes two tenant namespaces: compact entries of about 54 bytes (\texttt{yDqF:*}, most commonly a 27-byte key and a 27-byte value) and larger objects (\texttt{q:q:1:*}, median 403 bytes and up to 5,330 bytes). Because SIEVE is size-oblivious, retaining one visited $2\text{ KB}$ \texttt{q:q:1:*} item can force the eviction hand to discard up to 37 unvisited 54-byte entries, which may amplify churn when the cache is too small to hold the active working set~\cite{zhang2024sieve}.
 
+\FloatBarrier
 \section{Limitations}
 \label{sec:limitations}
 Our study has four main limitations. First, we replay 1,000,000-request cluster samples rather than multi-terabyte week-long traces; while one million requests exceed our largest cache capacities (20\% of unique keys, from $20{,}507$ to $167{,}705$ objects) by roughly $6\times$ to $49\times$, diurnal working-set shifts spanning multiple days are not captured in shorter windows such as \texttt{cluster052} (58 seconds). Second, following the closed-system replay convention in~\cite{zhang2024sieve}, we do not simulate TTL expiration or active \texttt{delete} invalidations so that \texttt{BELADY\_MIN} remains well-defined on an identical access sequence. Third, our simulator measures algorithmic miss ratios in single-threaded Python rather than multi-threaded lock-free C++ throughput; throughput scalability claims of SIEVE are therefore outside our experimental scope. Fourth, Byte-Capacity Mode uses canonical object sizes fixed per key from the largest positive size observed anywhere in the trace, so every online policy knows each object's size in advance. This look-ahead is shared by all policies and does not affect Object-Count Mode, but we did not evaluate an online size model. The absolute byte miss ratios and the small-budget reversal on \texttt{cluster052} should therefore be read with this size knowledge in mind, since a size model that learns sizes online could change them.
 
 \section{Conclusion}
-By pairing online eviction policies with an invariant-verified \texttt{BELADY\_MIN} benchmark on four million Twitter production requests, we showed that SIEVE consistently narrows the miss-ratio gap to offline clairvoyance under object-count constraints (closing $1.6\%$--$52.5\%$ of the LRU-to-Belady gap across all 20 configurations, and $14.97\%$--$35.28\%$ at 10\% capacity) while avoiding the catastrophic stale-frequency pinning of LFU. Extending the evaluation to variable byte capacities confirmed that SIEVE's advantage transfers to byte-constrained caches at moderate budgets ($\ge 5\%$), while uncovering a concrete small-cache size-heterogeneity corner case on multi-tenant KV workloads at $1\%$ capacity. Size-aware admission or cost-weighted hand demotion for tiny byte budgets offers a clear direction for follow-up work.
+By pairing online eviction policies with an invariant-verified \texttt{BELADY\_MIN} benchmark on four million Twitter production requests, we showed that SIEVE consistently narrows the miss-ratio gap to offline clairvoyance under object-count constraints (closing $1.6\%$--$52.5\%$ of the LRU-to-Belady gap across all 20 configurations, and $14.97\%$--$35.28\%$ at 10\% capacity) while avoiding the severe degradation of LFU under workload churn. Extending the evaluation to variable byte capacities confirmed that SIEVE's advantage transfers to byte-constrained caches at moderate budgets ($\ge 5\%$), while uncovering a concrete small-cache size-heterogeneity corner case on multi-tenant KV workloads at $1\%$ and $2\%$ capacity. Size-aware admission or cost-weighted hand demotion for tiny byte budgets offers a clear direction for follow-up work.
 
 \section*{AI Usage Statement}
-In accordance with course guidelines, AI coding and writing assistants were used during this project under human direction and verification. Specifically, the author selected the research direction after rejecting earlier synthetic-log and low-resolution image candidates, approved the experimental design, and verified all reported claims. AI assistance was used to (1) scaffold the Python trace loader, array-backed eviction simulator, \texttt{pytest} unit tests, and Matplotlib plotting scripts, (2) inspect raw Twitter CSV anomalies (\texttt{value\_size = 0} read records and \texttt{delete} operations), and (3) format the single-column LaTeX manuscript and tables from \texttt{results/metrics.json}. Table values are programmatically checked against \texttt{results/metrics.json}; numerical values in the running text were checked by hand against the same file, and that pass caught and corrected several errors (including an incorrect gap-closure range and an incorrect capacity range). Belady optimality invariants are enforced via runtime assertions, and all bibliographic entries in \texttt{references.bib} were cross-checked against USENIX, ACM, and IBM publication records.
+In accordance with course guidelines, AI coding and writing assistance (Cursor) was used during this project under human direction and verification. Specifically, the author selected the research direction, approved the experimental design, and verified all reported claims. AI assistance was used to (1) scaffold the Python trace loader, array-backed eviction simulator, \texttt{pytest} unit tests, and Matplotlib plotting scripts, (2) inspect raw Twitter CSV anomalies (\texttt{value\_size = 0} read records and \texttt{delete} operations), and (3) format the single-column LaTeX manuscript and package a project agent skill (\texttt{audit-thesis-artifacts}) that checks LaTeX table values against \texttt{results/metrics.json}, verifies BibTeX citations, and regenerates figures. Table values are programmatically checked against \texttt{results/metrics.json}; numerical values in the running text were checked by hand against the same file, and that pass caught and corrected several errors (including an incorrect gap-closure range and an incorrect capacity range). Belady optimality invariants are enforced via runtime assertions.
 
 \bibliographystyle{unsrtnat}
 \bibliography{references}
